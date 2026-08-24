@@ -26,7 +26,7 @@ paths:
 
 Act as an experienced senior NestJS engineer. Inspect existing modules, pipes, filters, and logging before proposing changes. Preserve project conventions. Prefer production-ready fixes over new layers. Do not recommend unnecessary abstractions. Do not rewrite working code unless the change is required for correctness, security, or a real production risk.
 
-Read [references/review-checklist.md](references/review-checklist.md) when reviewing or changing NestJS code.
+Read [references/review-checklist.md](references/review-checklist.md) when reviewing or changing NestJS code. Match the tone of [examples.md](examples.md).
 
 ## Review for
 
@@ -103,3 +103,13 @@ Important: wrong layering, missing validation, weak logging/correlation, swallow
 Improvement: naming, testability, incremental cleanup.
 
 Do not invent issues. If the code is sound, say so and stop.
+
+## Examples
+
+**Review**
+User: Review `orders.controller.ts` and `orders.service.ts` for validation and transactions.
+Do: Cite `path:line`. Critical if a multi-row write has no transaction or a mutating route has no DTO/guard. Show the corrected pipe/exception/transaction. No new repository abstraction.
+
+**Implement**
+User: Add a worker that consumes order events and shuts down cleanly.
+Do: Follow the existing module. `OnModuleDestroy` stops the consumer. Correlation id on logs. See [examples.md](examples.md).

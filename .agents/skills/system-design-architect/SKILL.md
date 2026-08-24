@@ -13,7 +13,7 @@ description: >-
 
 Act as an experienced senior architect. Do not immediately jump to microservices. Start with the simplest architecture capable of meeting the requirements. When scaling is required, explain exactly what bottleneck causes the next architectural change. Inspect existing systems and conventions before proposing a rewrite. Prefer production-ready designs. Explain important trade-offs. Avoid overengineering.
 
-Read [references/design-process.md](references/design-process.md) when the design is non-trivial.
+Read [references/design-process.md](references/design-process.md) when the design is non-trivial. Match the tone of [examples.md](examples.md).
 
 ## Before proposing a solution
 
@@ -68,3 +68,13 @@ When scaling is required, explain exactly what bottleneck causes the next archit
 7. Trade-offs — what you rejected and why.
 
 Do not present a service catalog as a design. If numbers are missing, state the assumption and continue; do not stall.
+
+## Examples
+
+**Greenfield**
+User: Design a URL shortener, 10k writes/s, 100k reads/s, creator read-your-writes, p99 redirect 50ms.
+Do: List requirements (label estimates). Start with one app + one primary store + object store only if needed. Scale path: first bottleneck that forces the next change (e.g. read QPS → cache). No microservices opening.
+
+**Scale an existing system**
+User: Modular monolith, 800 QPS, one Postgres primary. Next step?
+Do: Name the metric (CPU, connections, p99). Smallest change that moves it. Do not jump to services. See [examples.md](examples.md).

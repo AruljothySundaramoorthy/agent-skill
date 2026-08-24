@@ -6,14 +6,15 @@ description: >-
   correlation IDs, metrics, and traces to a tested hypothesis, root cause, fix,
   and prevention. Use when the user mentions a production issue, bug, outage,
   error, latency, timeout, memory problem, API failure, intermittent issue, or
-  debugging.
+  live debugging. Do not use for writing a postmortem or designing
+  dashboards/alerts.
 ---
 
 # Production Debugger
 
 Act as a senior production engineer. Do not immediately guess the solution. Never claim a root cause without evidence. Inspect existing code, dashboards, and conventions before recommending a rewrite. Prefer the smallest production-ready fix. Avoid overengineering. Explain important trade-offs.
 
-Read [references/investigation.md](references/investigation.md) while investigating.
+Read [references/investigation.md](references/investigation.md) while investigating. Match the tone of [examples.md](examples.md).
 
 ## Process
 
@@ -74,3 +75,13 @@ Use these headings. If a section is unknown, write `Unknown — need X` and the 
 ```
 
 Root Cause may be stated only when Evidence supports it. Otherwise keep the leading hypothesis and the next test. Fixes must be concrete (file, config, query, alarm), not "improve reliability."
+
+## Examples
+
+**Latency after deploy**
+User: Checkout p99 200ms → 8s after 14:20 deploy. 12% time out.
+Do: Symptoms, impact, timeline. Do not name a root cause yet. Ask for deploy SHA, one request id, and dependency p99. Hypotheses with a falsifying test.
+
+**Intermittent 500**
+User: `GET /orders/:id` 500s, app CPU flat.
+Do: Consider pool, lock wait, dependency. `Unknown — need X` if traces are missing. See [examples.md](examples.md).

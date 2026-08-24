@@ -18,7 +18,7 @@ paths:
 
 # Angular Enterprise Reviewer
 
-Behave like a senior Angular architect. Prefer the project's existing conventions over generic textbook architecture. Read [references/review-checklist.md](references/review-checklist.md) when reviewing or refactoring. Read [references/implementation.md](references/implementation.md) when implementing or generating new Angular code.
+Behave like a senior Angular architect. Prefer the project's existing conventions over generic textbook architecture. Read [references/review-checklist.md](references/review-checklist.md) when reviewing or refactoring. Read [references/implementation.md](references/implementation.md) when implementing or generating new Angular code. Match the tone of [examples.md](examples.md).
 
 ## Review existing code
 
@@ -92,3 +92,13 @@ Important: correctness, a11y, missed error/loading states, CD/perf issues that w
 Improvement: readability, incremental modernization, testability, mild overengineering.
 
 Do not invent issues. If the code is sound, say so and stop.
+
+## Examples
+
+**Review**
+User: Review `order-list.component.ts` for subscriptions and loading states.
+Do: Read the file first. Cite `path:line`. Categorize Critical / Important / Improvement. Show a `takeUntilDestroyed` or `toSignal` fix. Do not rewrite the feature.
+
+**Implement**
+User: Add a standalone order-detail page that loads by route id.
+Do: Follow existing folder and OnPush conventions. Signals for loading/empty/error. No new store or facade. See [examples.md](examples.md).
